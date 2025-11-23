@@ -103,8 +103,9 @@ After that, `pretty-path` will be available as a function in your interactive sh
 pretty-path
 ```
 
-This prints each `PATH` entry on its own line with colors applied when
-possible.
+This prints each `PATH` entry on its own line with colors applied when possible.
+
+<img width="1247" height="816" alt="image" src="https://github.com/user-attachments/assets/1a880ae5-045f-4de6-a09a-d93b2dc054c2" />
 
 ### Remove duplicates
 
