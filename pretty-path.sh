@@ -102,6 +102,7 @@ function __pp_error() {
 #######################################
 function __pp_expand_tilde() {
   local input_path="$1"
+
   # Replace leading ~ with $HOME
   # shellcheck disable=SC2088
   if [[ $input_path == "~" || $input_path == "~/"* ]]; then
@@ -248,6 +249,7 @@ function pretty-path() {
         ;;
       h)
         __pp_usage
+
         return 0
         ;;
       :)
@@ -260,6 +262,7 @@ function pretty-path() {
         ;;
     esac
   done
+
   shift $((OPTIND - 1))
 
   if [[ $# -gt 0 ]]; then
@@ -295,6 +298,7 @@ function pretty-path() {
   # Pre-calculate first occurrence indices for duplicate tagging (-d)
   # We map "PathString" -> "OriginalIndex (1-based)"
   local -A first_occurrence_map=()
+
   if [[ $should_mark_duplicates == true ]]; then
     local -i index_counter=0
     local path_item
@@ -409,6 +413,7 @@ function pretty-path() {
 if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
   pretty-path "$@"
   exit_code=$?
+
   exit "$exit_code"
 fi
 ### End
