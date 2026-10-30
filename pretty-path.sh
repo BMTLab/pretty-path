@@ -35,7 +35,8 @@
 #      Invalid usage or arguments.
 #
 # Disclaimer:
-#   Provided "as is". Uses ANSI color codes if stdout is a TTY.
+#   Provided "as is". Uses ANSI color codes if stdout is a TTY
+#   and NO_COLOR holds no value.
 
 # Error codes (readonly; safe for repeated sourcing)
 # bashsupport disable=BP5001
@@ -65,6 +66,10 @@ Options:
   -u          Remove duplicates (preserve the first occurrence).
   -d          Mark duplicates as [dup#N] (referencing 1-based index).
   -h          Show this help and exit.
+
+Colors:
+  Colors go to a terminal only, so a pipe or a file gets plain text.
+  Set NO_COLOR to a non-empty value to turn them off on a terminal too.
 
 Examples:
   pretty-path                 # Visualize current PATH
@@ -280,8 +285,9 @@ function pretty-path() {
     color_green='' color_blue='' color_red='' \
     color_yellow='' color_cyan='' color_dim=''
 
-  # Check if stdout is a TTY for coloring
-  if [[ -t 1 ]]; then
+  # Colors go to a terminal only, and NO_COLOR (https://no-color.org)
+  # turns them off, so that a pipe, a file or an agent gets plain text.
+  if [[ -z "${NO_COLOR:-}" && -t 1 ]]; then
     color_reset=$'\033[0m'
     color_green=$'\033[32m'  # System (valid)
     color_blue=$'\033[34m'   # User (valid)

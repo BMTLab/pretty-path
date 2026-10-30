@@ -16,7 +16,8 @@ A small CLI helper that pretty-prints your `PATH` (or any colon-separated path v
     * Works on `$PATH`, `$MANPATH`, or any custom colon-separated string.
 
 2. **Color-coded classification**
-   Uses ANSI colors (when stdout is a TTY) to show what each entry represents:
+   Uses ANSI colors (when stdout is a TTY and `NO_COLOR` holds no value)
+   to show what each entry represents:
 
     * **Cyan**   - current working directory (`.` or empty entry).
     * **Blue**   - user-local paths (inside `$HOME`, `~`, or relative paths).
@@ -177,6 +178,7 @@ If combined with sorting (and without `-u`), duplicates show up with `[orig#N]`,
   Non-existent paths are shown in red.
 
 When stdout is not a TTY (e.g., when piping to another command), colors are suppressed and plain text is printed.
+A non-empty `NO_COLOR` turns colors off on a terminal too, as [no-color.org](https://no-color.org) asks.
 
 ---
 
