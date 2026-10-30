@@ -65,7 +65,7 @@ Options:
   -s          Sort entries alphabetically (by their display form).
   -u          Remove duplicates (preserve the first occurrence).
   -d          Mark duplicates as [dup#N] (referencing 1-based index).
-  -h          Show this help and exit.
+  -h, --help  Show this help and exit.
 
 Colors:
   Colors go to a terminal only, so a pipe or a file gets plain text.
@@ -241,7 +241,8 @@ function pretty-path() {
   local option
 
   # Parse arguments
-  while getopts ':P:sudh' option; do
+  # The option -: lets getopts read --help, as the option - with the value help.
+  while getopts ':P:sudh-:' option; do
     case "$option" in
       P)
         custom_path_string="$OPTARG"
@@ -256,6 +257,16 @@ function pretty-path() {
         should_mark_duplicates=true
         ;;
       h)
+        __pp_usage
+
+        return 0
+        ;;
+      -)
+        if [[ "${OPTARG}" != 'help' ]]; then
+          __pp_error "Invalid option: --${OPTARG}" "${PT_ERR_USAGE}" \
+            || return "$?"
+        fi
+
         __pp_usage
 
         return 0

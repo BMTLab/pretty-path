@@ -190,13 +190,13 @@ pretty-path [-P <PATH>] [-s] [-u] [-d] [-h]
 
 ### Options
 
-| Option      | Type  | Default    | Description                                                             |
-|-------------|-------|------------|-------------------------------------------------------------------------|
-| `-P <PATH>` | value | env `PATH` | Use this colon-separated string instead of the current `$PATH`.         |
-| `-s`        | flag  | `false`    | Sort entries alphabetically (by display string).                        |
-| `-u`        | flag  | `false`    | Remove duplicate entries, keeping only the first occurrence.            |
-| `-d`        | flag  | `false`    | Annotate duplicates with their original index (`[dup#N]` / `[orig#N]`). |
-| `-h`        | flag  | -          | Show help and exit.                                                     |
+| Option         | Type  | Default    | Description                                                             |
+|----------------|-------|------------|-------------------------------------------------------------------------|
+| `-P <PATH>`    | value | env `PATH` | Use this colon-separated string instead of the current `$PATH`.         |
+| `-s`           | flag  | `false`    | Sort entries alphabetically (by display string).                        |
+| `-u`           | flag  | `false`    | Remove duplicate entries, keeping only the first occurrence.            |
+| `-d`           | flag  | `false`    | Annotate duplicates with their original index (`[dup#N]` / `[orig#N]`). |
+| `-h`, `--help` | flag  | -          | Show help and exit.                                                     |
 
 Behavior summary:
 
