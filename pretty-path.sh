@@ -235,6 +235,9 @@ function pretty-path() {
   local should_sort=false
   local should_deduplicate=false
   local should_mark_duplicates=false
+  # A shell that sources the script keeps OPTIND between calls,
+  # so each call starts getopts again from its first argument.
+  local OPTIND=1
   local option
 
   # Parse arguments
