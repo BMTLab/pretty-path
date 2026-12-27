@@ -436,4 +436,3 @@ if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
 
   exit "$exit_code"
 fi
-### End
