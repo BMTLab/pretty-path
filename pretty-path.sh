@@ -102,6 +102,7 @@ function __pp_error() {
 #
 # Arguments:
 #   1: Path string.
+#
 # Outputs:
 #   Echoes expanded path.
 #######################################
